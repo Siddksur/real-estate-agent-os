@@ -1,6 +1,8 @@
 # Machine-readable manifest. INSTALL.md and UPDATE.md read this file.
-version: 1.0.0
-min_interview_version: 1
+version: 1.1.0
+min_interview_version: 1   # v1 profiles stay valid; v1.1 adds optional *_exact fields
+interview_format: question_cards   # onboarding/interview-script.md: 15 cards + up to 7 typed questions
+install_order_note: repo access check is INSTALL.md Step 1, before greeting and interview; questions first, no agents until the interview is complete
 profile_schema: onboarding/answers.schema.yaml
 
 agents:

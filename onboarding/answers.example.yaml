@@ -11,6 +11,11 @@ market_name: Exampletown metro
 market_areas: Old Town, Riverside, North Hills
 timezone: America/Chicago
 years_in_business: 5 to 10
+team_size: 3 to 5 people
+deals_closed_range: 13 to 24
+deals_closed_exact: 24
+deals_active_range: 3 to 5
+deals_active_exact: 4
 team_members: one buyer agent, one part-time admin
 deal_volume: 24 closed last 12 months, 4 under contract
 deal_scope: all deals where Sample is the agent of record, plus the buyer agent's deals Sample is copied on
@@ -37,7 +42,8 @@ video_types: both
 brand_voice: calm, numbers-first, local expert
 topics_to_avoid: politics, rate predictions
 content_ideas_seed: first-time buyer myths; Riverside market walk
-posting_schedule: 3 posts a week
+posting_schedule: 3 a week
+posts_per_week_exact: 3
 video_platforms: Instagram Reels, TikTok
 plan_day: Sunday
 plan_time: 5:00 PM
@@ -62,7 +68,8 @@ deals_folder: Deals 2026
 standard_forms: regional board offer forms, e-signature platform
 brokerage_deal_system: brokerage deal-submission portal
 dotw_areas: Old Town, Riverside
-dotw_price_cap: 900000
+dotw_price_cap: Up to 1,000,000
+dotw_price_cap_exact: 900000
 dotw_excluded_areas: none
 dotw_min_discount: 5%
 dotw_audience_rule: contacts with email, excluding agents or realtors, unsubscribed and bounced

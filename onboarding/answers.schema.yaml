@@ -1,7 +1,7 @@
 # Client profile schema. The installer writes re-team/client-profile.yaml with these keys.
 # Every {{placeholder}} in agents/, skills/ and routines/ must be a key here.
 # memory: yes -> also save one short memory fact. Never store passwords, codes or API keys here.
-schema_version: 1
+schema_version: 2   # v1.1.0: range fields store the range label; exact numbers typed by the client go in *_exact fields
 fields:
   agent_full_name:
     stage: "Stage 1"
@@ -63,6 +63,7 @@ fields:
     question: "How long have you been in real estate?"
     default: "(not provided)"
     memory: yes
+    format: "range label (Under 2 years | 2 to 5 years | 5 to 10 years | 10+ years)"
   team_members:
     stage: "Stage 1"
     question: "Do you work solo or with a team? Who else helps (admin, partner agents, marketing)?"
@@ -73,6 +74,7 @@ fields:
     question: "Roughly how many deals did you close in the last 12 months, and how many are active right now?"
     default: ""
     memory: yes
+    format: "text: '<deals_closed_range> closed last 12 months, <deals_active_range> active', with exact numbers in brackets when typed"
   deal_scope:
     stage: "Stage 1"
     question: "Tell me about your current pipeline: active buyers, listings, and deals under contract. Which of these should I track?"
@@ -113,6 +115,7 @@ fields:
     question: "Which calendar holds your appointments? And how long are your usual meetings?"
     default: "30"
     memory: no
+    format: "number as text"
   pain_points:
     stage: "Stage 3"
     question: "What are you struggling with most in the business right now?"
@@ -176,6 +179,7 @@ fields:
     asked_when: "deals"
     default: "3"
     memory: no
+    format: "number as text"
   filming_slots:
     stage: "Stage 5"
     question: "When do you set aside time to film content? (days and times)"
@@ -212,6 +216,7 @@ fields:
     asked_when: "content"
     default: "3 posts a week"
     memory: yes
+    format: "range label, e.g. '3 a week'; may end with '; types: ...' from the content-types question"
   video_platforms:
     stage: "Stage 5"
     question: "How many posts a week, on which platforms, and when should the weekly plan reach you?"
@@ -358,6 +363,7 @@ fields:
     asked_when: "dotw"
     default: ""
     memory: no
+    format: "range label, e.g. 'Up to 750,000', or 'none'"
   dotw_excluded_areas:
     stage: "Stage 7"
     question: "For Deal of the Week: which areas, what price cap, and any areas to skip?"
@@ -426,6 +432,43 @@ fields:
     stage: "Stage 8"
     question: "One last check: nothing is sent, posted or changed outside without your yes. OK?"
     default: "always"
+    memory: no
+# Added in v1.1.0 (question cards). Optional; never re-ask on update if the range field is filled.
+  years_in_business_exact:
+    stage: "Stage 1"
+    default: ""
+    memory: no
+  team_size:
+    stage: "Stage 1"
+    default: ""
+    memory: no
+  team_size_exact:
+    stage: "Stage 1"
+    default: ""
+    memory: no
+  deals_closed_range:
+    stage: "Stage 1"
+    default: ""
+    memory: no
+  deals_closed_exact:
+    stage: "Stage 1"
+    default: ""
+    memory: no
+  deals_active_range:
+    stage: "Stage 1"
+    default: ""
+    memory: no
+  deals_active_exact:
+    stage: "Stage 1"
+    default: ""
+    memory: no
+  posts_per_week_exact:
+    stage: "Stage 5"
+    default: ""
+    memory: no
+  dotw_price_cap_exact:
+    stage: "Stage 7"
+    default: ""
     memory: no
 derived:
   briefing_cron: "from briefing_time + briefing_days"

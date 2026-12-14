@@ -2,6 +2,17 @@
 
 All notable changes. Versions follow semantic versioning: MAJOR (breaking, re-install agents), MINOR (new skills or fields, may ask new interview questions), PATCH (fixes and wording).
 
+## 1.1.0
+
+### Changed
+- **Repository access is checked first.** INSTALL.md now checks repository access in Step 1, right after starting the log and before the greeting and interview. If access fails, the install stops there before any question is asked. The greeting is now Step 2 and the interview Step 3; Steps 4 to 13 keep their numbers.
+- **Questions first (hard rule).** The installing bot asks every interview question itself and creates no agents, installs no routines and messages no other agent until the interview is complete or the client explicitly skips the remaining questions. Written into INSTALL.md, the re-onboarding-interview skill and the front-door getting-started skill.
+- **No welcome messages on creation.** Every agent spec (full and short instructions) tells the agent not to send a greeting or welcome message when created. Only the Chief of Staff sends one short hello, after the install finishes. New INSTALL Step 14 tells the client their team is ready and that the Chief of Staff is their one point of contact; the final report is now Step 15.
+- **Interview as click-to-answer question cards.** onboarding/interview-script.md now uses the platform's question-card tool (SendQuestion): 15 cards of at most 8 questions, with checkboxes (multiSelect) and free-text (allowCustom) where useful, plus up to 7 short typed questions for names, brokerage, market and open questions. Numeric answers are ranges with a free-text box for an exact number. Skip uses the schema default. A plain-text fallback with numbered options covers platforms without question cards. Estimated time drops from 35 to 45 minutes to about 10 to 15 minutes.
+
+### Added
+- Optional profile fields: `years_in_business_exact`, `team_size`, `team_size_exact`, `deals_closed_range`, `deals_closed_exact`, `deals_active_range`, `deals_active_exact`, `posts_per_week_exact`, `dotw_price_cap_exact`. Existing v1.0.0 profiles stay valid; updates do not ask for these.
+
 ## 1.0.0 (first release)
 
 ### Added

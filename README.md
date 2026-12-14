@@ -1,4 +1,4 @@
-# Real Estate Agent Team for Grok Bot (v1.0.0)
+# Real Estate Agent Team for Grok Bot (v1.1.0)
 
 A ready-made team of AI assistants for a working real estate agent. You get a **Chief of Staff** who runs your day and manages six specialists:
 
@@ -16,8 +16,8 @@ A ready-made team of AI assistants for a working real estate agent. You get a **
 
 ## How it works
 
-1. You open the template link. A setup assistant greets you.
-2. It interviews you one question at a time (about 40 minutes, can be split over two sittings) and reads your recent work email to learn your business.
+1. You open the template link. The setup assistant first checks it can read this repository, and stops there if it can't.
+2. The same assistant interviews you with click-to-answer question cards (15 cards plus up to 7 short typed questions, about 10 to 15 minutes, can be split over two sittings) and reads your recent work email to learn your business. It asks every question itself and creates no team members until the questions are done.
 3. It reads this repository, installs the skills, creates your Chief of Staff and the specialists you chose, connects your accounts, and sets up your reminders.
 4. It runs a test and gives you an honest install report: what works, what is skipped, and what needs one click from you.
 
@@ -45,7 +45,7 @@ New versions are announced in CHANGELOG.md. Tell your Chief of Staff or setup as
 | agents/ | One spec per agent: role, instructions template, skills, routines, connectors, handoffs |
 | skills/ | The know-how, one SKILL.md per skill |
 | routines/ | Routine templates with cadence placeholders |
-| onboarding/ | The 8-stage interview, answers schema, client profile format |
+| onboarding/ | The 8-stage interview as question cards, answers schema, client profile format |
 | integrations/ | Guides for email, calendar, CRMs, MLS, Drive and social channels |
 | templates/ | Front-door bot, content and brand templates |
 | toolchain/ | Install script for the video editing tools |
