@@ -101,11 +101,19 @@ Send the 5 to 8 bullet summary as a normal message first, then:
 
 Before the card, if typed questions T4 and T5 were answered, name the helpers you suggest in the one-line intro.
 
+**What each helper needs.** Before sending Card 5, send this note as a normal message (plain words, as written):
+
+> Before you pick, here's what each helper needs. Chief of Staff (always included) needs your email and calendar. CRM Opportunities needs a CRM. Deal of the Week needs your MLS login and an email-campaign tool (for example your CRM's email campaigns). Listing Coordinator works best with your MLS login; without one it can work from listings you export. Deals Coordinator uses your email and, ideally, your deal folders (Google Drive, Dropbox or similar). Content & Social and Marketing Manager use your email; connecting social accounts for posting is optional. Video Editor needs no paid accounts (no HeyGen or ElevenLabs): it edits your own footage with free tools installed on my computer; if those can't be installed, I'll tell you and it will be limited.
+
 | Q | Prompt | Type | Options (stored value) | Saves to |
 |---|---|---|---|---|
 | 5.1 | What takes up most of your time in a normal week? | MS, AC | Lead follow-up / Deal paperwork / Email and admin / Social media and content / Showings and driving / Marketing and events | `time_sinks` |
 | 5.2 | Which helpers for leads, listings and deals? Chief of Staff is always included. | MS | CRM Opportunities / Listing Coordinator / Deals Coordinator / Deal of the Week | `enabled_agents` (keys crm, listing, deals, dotw) |
-| 5.3 | Which helpers for content and marketing? | MS | Content & Social / Marketing Manager / Video Editor | `enabled_agents` (keys content, marketing, video; merge with 5.2 into one list) |
+| 5.3 | Which helpers for content and marketing? | MS | Content & Social / Marketing Manager / Video Editor (no paid accounts needed) (→ video) | `enabled_agents` (keys content, marketing, video; merge with 5.2 into one list) |
+
+**If Video Editor was chosen** (in 5.3), send this note as a normal message right after Card 5, before Card 6:
+
+> Quick note on Video Editor: it turns your phone footage into captioned vertical reels using free editing tools on my computer. You don't need HeyGen, ElevenLabs or any other paid video account. During setup I'll install and test those tools and tell you the result. You'll send footage by uploading it in chat or sharing a Drive link.
 
 ## Card 6. Stage 4: Briefings and reminders
 
@@ -219,7 +227,7 @@ Notes: MLS name, sign-in method and MLS system are asked once on Card 12 and are
 
 ## Card 16. Stage 8: Confirm and hand over
 
-Before the card, send the setup summary as a normal message: agents, starting routines with times, connectors to connect. Mention that optional routines (for example the weekly listing scan) stay off until the client asks for them.
+Before the card, send the setup summary as a normal message: each chosen agent with a one-line "Needs" entry (use the table below), starting routines with times, connectors to connect. Mention that optional routines (for example the weekly listing scan) stay off until the client asks for them.
 
 | Q | Prompt | Type | Options (stored value) | Saves to |
 |---|---|---|---|---|
@@ -227,7 +235,20 @@ Before the card, send the setup summary as a normal message: agents, starting ro
 | 16.2 | Ready for me to build this setup? | single, AC | Yes, build it (→ yes) / I want changes (type them) | `install_confirmed` |
 | 16.3 | Nothing is sent, posted or changed outside without your yes. OK? | single | Yes (→ always) | `approval_rule` |
 
-If 15.2 asks for changes, make them in the profile, show the summary again and resend only 16.2.
+**Needs per agent** (one line each, only for chosen agents):
+
+| Agent | Needs |
+|---|---|
+| Chief of Staff | Your work email and calendar. |
+| CRM Opportunities | Your CRM ({{crm_primary}}). |
+| Content & Social | Your email for research context; web search for cited market data. Posting connector optional: otherwise "ready to post" packages. |
+| Marketing Manager | Your work email (brokerage and vendor emails). |
+| Deals Coordinator | Your work email and your deal folders ({{deals_storage}}), or email only. |
+| Deal of the Week | Your MLS login and an email-campaign tool ({{campaign_platform}}). If the tool can't create drafts, you get the finished email to paste. |
+| Video Editor | No paid accounts (no HeyGen or ElevenLabs). Free video tools installed on my computer during setup; your footage by chat upload or Drive link. |
+| Listing Coordinator | Best with your MLS login (read-only); works from exports without one. |
+
+If 16.2 asks for changes, make them in the profile, show the summary again and resend only 16.2.
 
 ## Field coverage
 All 93 interview fields are asked above: 16 cards and 7 typed questions. New in v1.2.0 (Listing Coordinator): `mls_system_name`, `mls_board_name`, `service_areas`, `listing_property_types`, `cma_style`, `cma_audience`, `cma_pricing_format`. New in v1.1.0 (optional, filled only when the client types an exact number): `years_in_business_exact`, `team_size`, `team_size_exact`, `deals_closed_range`, `deals_closed_exact`, `deals_active_range`, `deals_active_exact`, `posts_per_week_exact`, `dotw_price_cap_exact`.

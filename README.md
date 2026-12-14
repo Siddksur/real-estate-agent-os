@@ -1,4 +1,4 @@
-# Real Estate Agent Team for Grok Bot (v1.2.1)
+# Real Estate Agent Team for Grok Bot (v1.2.2)
 
 A ready-made team of AI assistants for a working real estate agent. You get a **Chief of Staff** who runs your day and manages seven specialists:
 
@@ -9,7 +9,7 @@ A ready-made team of AI assistants for a working real estate agent. You get a **
 | Content & Social | Weekly content plan, reel ideas, scripts, captions and posting schedule for your market. |
 | Marketing Manager | Client events, postcards, print vendors and your brokerage's marketing programs. |
 | Listing Coordinator | Listing side of your business: property and MLS history, listing-appointment research, quick and full CMAs with pricing scenarios, street, building and neighbourhood intelligence, competition and stale-listing reviews, seller reports. Read-only on the MLS; it learns from your corrections and real sale outcomes. |
-| Deals Coordinator | Every active deal on one deadline-first list: conditions, deposits, closings and missing paperwork. |
+| Deals Coordinator | Every active deal on one deadline-first list: conditions/contingencies, deposits, closings and missing paperwork. |
 | Deal of the Week | Each week finds one real below-market home in your market and builds a curiosity email to your list, as a draft for your approval. |
 | Video Editor | Turns your raw phone footage into finished vertical reels with captions. |
 
@@ -30,6 +30,8 @@ After that you talk to your Chief of Staff. Tell it things like *"Have Content &
 - Access to this private repository (accept the invite you were sent).
 - Your work email and calendar (Gmail/Google Workspace or Outlook).
 - Optional but recommended: your CRM (Follow Up Boss, HighLevel or another), your MLS login, your Google Drive deal folders, your social accounts.
+- Deal of the Week (if you choose it): your MLS login plus an email-campaign tool (for example your CRM's email campaigns). If the tool can't create draft campaigns, you get the finished email to paste.
+- Video Editor (if you choose it): no paid accounts needed (no HeyGen or ElevenLabs). It edits your own footage with free tools installed on your assistant's computer during setup.
 - One manual step: create a sidebar section named **Real Estate Team** before install (the setup assistant will remind you).
 
 ## Updates

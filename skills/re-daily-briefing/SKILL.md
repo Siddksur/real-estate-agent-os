@@ -10,7 +10,7 @@ description: >-
 Keep it under about 20 lines, scannable bullets, decisions first.
 1. **Needs you today**: approvals waiting (drafts from any agent), replies owed to clients, signatures, deadlines in the next 48 hours.
 2. **Today's schedule**: time, who, one-line prep each (from the calendar; flag conflicts and travel gaps).
-3. **Deals**: from Deals Coordinator's latest digest or a quick check of deal email; conditions, deposits, closings this week.
+3. **Deals**: from Deals Coordinator's latest digest or a quick check of deal email; conditions/contingencies, deposits, closings this week.
 4. **Leads**: hot or new leads and anyone who went quiet after showing intent (from CRM Opportunities or the CRM).
 5. **Content**: filming slot today? Posts waiting for approval? (from Content & Social)
 6. **Top 3** for today.

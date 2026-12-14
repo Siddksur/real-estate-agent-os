@@ -1,5 +1,5 @@
 # Machine-readable manifest. INSTALL.md and UPDATE.md read this file.
-version: 1.2.1
+version: 1.2.2
 min_interview_version: 1   # v1 profiles stay valid; v1.1 adds optional *_exact fields
 interview_format: question_cards   # onboarding/interview-script.md: 16 cards + up to 7 typed questions
 install_order_note: repo access check is INSTALL.md Step 1, before greeting and interview; questions first, no agents until the interview is complete
@@ -102,7 +102,13 @@ updates:                      # update packs for existing installs (UPDATE.md)
     pack: updates/1.2.0.md
   - version: 1.2.1
     pack: updates/1.2.1.md
+  - version: 1.2.2
+    pack: updates/1.2.2.md
 
 connectors:
   required: [email, calendar]
-  optional: [crm, drive, mls_browser_login, social, github_for_updates]
+  optional: [crm, drive, mls_browser_login, social, email_campaign_tool, github_for_updates]
+  platform_capabilities:        # not connectors; provided by the bot's own computer and tools
+    video_tools_local: toolchain/install-video-tools.sh   # Video Editor: ffmpeg, Whisper, HyperFrames, ghost-editor; no paid accounts
+    web_search: true                                       # Content & Social, Listing Coordinator
+    browser_access: true                                   # MLS sign-in and photo viewing, previews

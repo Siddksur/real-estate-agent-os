@@ -19,6 +19,7 @@ The cards, typed questions, option lists, field mapping and reply parsing are in
 - **Typed questions** only where the script says so (names, brokerage, market, and the open questions about struggles, disliked tasks, brand voice and content ideas). One sentence, one at a time.
 - Parse every reply as the script's parsing table says, including **Skip** (schema default, or ask once more at the end of the stage if the field matters and has no default).
 - Acknowledge a submitted card in a few words, then send the next card or typed question.
+- **Helper requirements.** Before Card 5, send the script's "What each helper needs" note. If the client picks Video Editor in 5.3, send the script's Video Editor note right after Card 5 (free tools on my computer, no paid accounts such as HeyGen or ElevenLabs).
 - If the client volunteers several answers in text, record them and drop those questions from later cards.
 - If the email scan answered something, make the found value the first option ("Yes: <value>") instead of asking cold.
 - Drop cards and questions marked `when:` for helpers the client did not choose in Card 5 (questions 5.2 and 5.3).
@@ -35,7 +36,7 @@ Follow `onboarding/email-scan-checklist.md`. Read-only. Run it while you continu
 If the client stops, save progress and say: "Say 'continue my team setup' when you're ready." On resume, start at the first card or typed question with an empty field.
 
 ## Finishing
-Card 16 reads back a summary (agents, routines with times, connectors) and asks for the go-ahead. Then hand over to INSTALL.md Step 4.
+Card 16 reads back a summary (each chosen agent with a one-line "Needs" entry, routines with times, connectors) and asks for the go-ahead. Then hand over to INSTALL.md Step 4.
 
 ## For updates
 Ask only fields that are new in the schema or empty, using the card or typed question that maps to that field (a one-question card is fine). Never re-ask answered fields unless the client wants to change them. Fields added in v1.1.0 that only hold exact numbers are optional; do not ask for them if the range is known.

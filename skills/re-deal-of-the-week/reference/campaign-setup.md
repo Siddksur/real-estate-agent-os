@@ -31,4 +31,5 @@ Expect promotions-tab placement for designed emails; a plain-text-style variant 
 ## Other tools
 - **Follow Up Boss**: no built-in broadcast designer comparable to the above; pair with its email marketing integration or the CRM layer the owner uses, and log events back (crm-campaign-logging.md).
 - **Mailchimp or similar**: works if the owner provides API access; custom-code editors often refuse automated input, so use the API, not the browser.
+- **No usable campaign tool** (none, not connected, or it cannot create draft campaigns): use the paste-ready fallback in SKILL.md step 11. Give the owner the subject, preview text (preheader), filled HTML, the body as copyable text, and the image files, so they can paste it into their own sending tool.
 - Whatever the tool: draft only, test to the owner, never send without approval, keep the reply path threaded so automations fire.

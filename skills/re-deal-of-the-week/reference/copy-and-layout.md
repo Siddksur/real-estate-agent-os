@@ -10,7 +10,7 @@ Plain and confident. Short sentences; numbers do the persuading. Curious, not cl
 | No MLS number | Only in 1:1 replies. |
 | Prices visible | Always, bold, in the accent colour {{brand_accent_color}}. |
 | Lead with dollars | "$60K price drop" beats "6% below". Use dollar figures in the subject too. |
-| No offer-date language | Never mention offer dates, pre-emptive offers, or "offers anytime", not even as a selling point. |
+| No offer-date language | Never mention offer dates (also called offer review or offer presentation dates), pre-emptive offers, or "offers anytime", not even as a selling point. |
 | Subject | Must contain the exact phrase "{{dotw_subject_phrase}}" (the reply router depends on it; some tools match case-sensitively). Pattern: "Deal of the week: <area> <property type>, <dollar figure> price drop". No street address. |
 | Preview text | Always set; one curiosity line that does not repeat the subject. |
 | Calls to action | One button only: "Talk to us" linking to the booking page. Under the image, bold accent-colour text: "Reply for full details". Standing line: "Want full details or a showing? Just reply to this email." |
@@ -32,4 +32,4 @@ Container 600 px, white, page background light grey, 40 px side padding (20 px o
 - [ ] Renders in a web mail client and a desktop mail app (long words wrap; tables do not overflow).
 
 ## Mystery graphics
-AI-generated, consent-free property photo matching the type (detached, semi, townhouse, condo), heavily blurred and darkened, white padlock, caption "Reply for full details". One graphic per email; regenerate a base if the type is missing. Alt text: "Deal of the week: reply for full details". The base must read as the right property type at a glance.
+AI-generated (built-in image generation), consent-free property photo matching the type (detached/single-family, semi/twin/duplex, townhouse, condo), saved in `re-team/dotw/bases/` and reused; if image generation is unavailable, a plain Pillow-made base, heavily blurred and darkened, white padlock, caption "Reply for full details". One graphic per email; regenerate a base if the type is missing. Alt text: "Deal of the week: reply for full details". The base must read as the right property type at a glance.

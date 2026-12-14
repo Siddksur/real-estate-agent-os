@@ -2,6 +2,21 @@
 
 All notable changes. Versions follow semantic versioning: MAJOR (breaking, re-install agents), MINOR (new skills or fields, may ask new interview questions), PATCH (fixes and wording).
 
+## 1.2.2
+
+### Changed
+- **Helper requirements shown before choosing.** Before Card 5 the interview now sends a "What each helper needs" note covering all eight agents. Card 5.3 labels the option "Video Editor (no paid accounts needed)". If Video Editor is chosen, a short note after Card 5 says it uses free tools on the assistant's computer, needs no HeyGen, ElevenLabs or other paid video account, and takes footage by chat upload or Drive link.
+- **Needs per agent.** The Card 16 setup summary and INSTALL.md Step 4 list a one-line "Needs" entry for each chosen agent.
+- **Video tools at install.** INSTALL.md Step 10 copies `toolchain/install-video-tools.sh` to `re-team/toolchain/` (where re-video-editing runs it) and tells the client the check result in plain words.
+- **Deal of the Week fallback.** If the email-campaign tool is missing, not connected or cannot create draft campaigns, the agent delivers the full email (subject, preview text, HTML, copyable body and images) for the client to paste. The skill now says how the mystery-graphic base image (built-in image generation, saved and reused; plain Pillow base otherwise) and the preview PNG (browser screenshot or headless browser) are made, and to install Pillow if missing.
+- **Region-neutral deal wording** in re-deal-coordination, the Deals Coordinator spec, re-daily-briefing, the email-scan checklist, README and the Deal of the Week references (for example "conditions/contingencies", "purchase agreement (in Ontario: Agreement of Purchase and Sale)", "business days").
+- Video wording: transcription runs locally with Whisper; no paid voice service is used. ghost-editor notes that no API key is needed for talking-head edits.
+- README "What you need" notes Deal of the Week (MLS login plus email-campaign tool) and Video Editor (no paid accounts). manifest.yaml lists the email-campaign tool and the platform capabilities video tools (local), web search and browser access.
+- ghost-editor is pinned to public commit 68584c7. Removed the unfinished "video-use: TO CONFIRM" line from the video toolchain script. Fixed a stale vendor_name note in the answers schema.
+
+### Existing installs
+- No new questions. Reinstall the changed skills listed in updates/1.2.2.md, copy the toolchain script if Video Editor is installed, and record 1.2.2.
+
 ## 1.2.1
 
 ### Fixed

@@ -17,7 +17,7 @@ Run `bash re-team/toolchain/install-video-tools.sh --check` (copied from the rep
 
 ## Workflow (12 steps)
 1. Bring in raw: copy to source/, never modify originals.
-2. Transcribe locally (Whisper) with word timings; avoid paid voice credits unless approved.
+2. Transcribe locally (Whisper) with word timings. Transcription runs on the computer; no paid voice service is used.
 3. Look at the footage: sample frames, note retakes, b-roll, light and audio problems.
 4. Plan cuts: best take per line, remove pauses and filler, keep the hook in the first 2 seconds.
 5. Test grade on a few frames.

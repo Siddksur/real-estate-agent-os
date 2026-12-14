@@ -48,7 +48,7 @@ If the client stops midway, save what you have, tell them how to resume ("say: c
 
 ## Step 4. Decide what to install
 
-From the profile field `enabled_agents` and `manifest.yaml`, list the agents to create. The Chief of Staff is always created. Show the client the list (agent name and one line each) and the starting routines with their times. Ask: "Shall I go ahead?" Wait for yes.
+From the profile field `enabled_agents` and `manifest.yaml`, list the agents to create. The Chief of Staff is always created. Show the client the list (agent name, one line each, and a "Needs" line per agent from the "Needs per agent" table under Card 16 in onboarding/interview-script.md) and the starting routines with their times. Ask: "Shall I go ahead?" Wait for yes.
 
 ## Step 5. Install skills
 
@@ -110,7 +110,12 @@ A connector the client skips is logged as skipped; agents that need it will say 
 
 ## Step 10. Video tools (only if Video Editor is enabled)
 
-Run `toolchain/install-video-tools.sh` on your computer (read it first). Then run its `--check` mode. Log the result. If it fails, keep the Video Editor but log "video toolchain not verified".
+1. Copy `toolchain/install-video-tools.sh` from the repository to `re-team/toolchain/install-video-tools.sh` on your computer (the Video Editor's skill runs it from there). Verify the copy exists.
+2. Run `bash re-team/toolchain/install-video-tools.sh` (read it first). Then run `bash re-team/toolchain/install-video-tools.sh --check`. Log the result.
+3. Tell the client the result in plain words:
+   - All checks OK: "Video tools are installed and checked. Video Editor can edit your footage; no paid accounts are needed."
+   - Some checks missing: "Video tools: <names> could not be installed, so Video Editor is limited for now (<what still works, e.g. basic cuts>). Nothing for you to buy. I'll retry, or we can use simpler edits."
+   If it fails, keep the Video Editor but log "video toolchain not verified", and list it under "Skipped or failed" in the final report (Step 15).
 
 ## Step 11. Starting routines, through the Chief of Staff
 

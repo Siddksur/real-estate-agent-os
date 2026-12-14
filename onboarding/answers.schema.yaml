@@ -542,4 +542,4 @@ derived:
   deals_coordinator_agent_id: "id from CreateAgent for the Deals Coordinator, or '(not installed)'"
   marketing_manager_agent_id: "id from CreateAgent for the Marketing Manager, or '(not installed)'"
   listing_coordinator_agent_id: "id from CreateAgent for the Listing Coordinator, or '(not installed)'; sent to peers after install"
-  vendor_name: "licensor name, filled by the vendor before release (LICENSE.md only)"
+  vendor_name: "licensor name, set to Agent Growth Hub in LICENSE.md (not used in client-facing templates)"
