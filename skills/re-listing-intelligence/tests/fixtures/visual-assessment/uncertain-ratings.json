@@ -1,0 +1,45 @@
+{
+ "listings": [
+  {
+   "mls_number": "S1",
+   "role": "subject",
+   "photos_available": 30,
+   "photos_reviewed": 30,
+   "rooms_areas_reviewed": [
+    "kitchen"
+   ],
+   "historical_photos_used": false,
+   "confidence": "low",
+   "staging_or_distortion": {},
+   "description_conflicts": [],
+   "outstanding_verification_questions": [],
+   "ratings": {
+    "kitchen": 4,
+    "bathrooms": null,
+    "flooring_interior_finishes": null,
+    "cosmetic_maintenance": null,
+    "functional_layout": null,
+    "natural_light": null,
+    "exterior_curb_appeal": null,
+    "basement": null,
+    "outdoor_space": null,
+    "overall_visual_finish": null,
+    "marketing_presentation": null
+   },
+   "rating_evidence": {
+    "kitchen": "quartz-look counters and slab backsplash visible",
+    "bathrooms": "",
+    "flooring_interior_finishes": "",
+    "cosmetic_maintenance": "",
+    "functional_layout": "",
+    "natural_light": "",
+    "exterior_curb_appeal": "",
+    "basement": "",
+    "outdoor_space": "",
+    "overall_visual_finish": "",
+    "marketing_presentation": ""
+   }
+  }
+ ],
+ "comparisons": []
+}

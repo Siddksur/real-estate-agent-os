@@ -28,7 +28,7 @@ default_meeting_minutes: 30
 pain_points: follow-up with old leads slips; no consistent content
 time_sinks: paperwork chasing, writing listing emails
 dislikes: social media captions, chasing deposits
-enabled_agents: [crm, content, deals, dotw, video]
+enabled_agents: [crm, listing, content, deals, dotw, video]
 briefing_time: 7:30 AM
 briefing_days: weekdays
 evening_briefing_time: none
@@ -62,6 +62,13 @@ automation_platform: HighLevel
 hot_lead_definition: timeline under 6 months and replied in the last 30 days
 anniversary_years: 3 to 5
 mls_name: Example Regional MLS
+mls_system_name: Example MLS Portal
+mls_board_name: Example Regional Real Estate Board
+service_areas: Old Town, Riverside, North Hills, Lakeside
+listing_property_types: Detached or single-family, Condos or apartments
+cma_style: Quick first, full on request
+cma_audience: Internal plus a seller-friendly version
+cma_pricing_format: Three scenarios (competitive, market, aspirational)
 mls_login_method: password plus text code forwarded to the work inbox
 deals_storage: Google Drive
 deals_folder: Deals 2026

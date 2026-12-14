@@ -1,0 +1,92 @@
+{
+ "listings": [
+  {
+   "mls_number": "S1",
+   "role": "subject",
+   "photos_available": 30,
+   "photos_reviewed": 30,
+   "rooms_areas_reviewed": [
+    "kitchen"
+   ],
+   "historical_photos_used": false,
+   "confidence": "moderate",
+   "staging_or_distortion": {},
+   "description_conflicts": [],
+   "outstanding_verification_questions": [],
+   "ratings": {
+    "kitchen": 3,
+    "bathrooms": 3,
+    "flooring_interior_finishes": 3,
+    "cosmetic_maintenance": 3,
+    "functional_layout": 3,
+    "natural_light": 3,
+    "exterior_curb_appeal": 3,
+    "basement": 3,
+    "outdoor_space": 3,
+    "overall_visual_finish": 3,
+    "marketing_presentation": 3
+   },
+   "rating_evidence": {
+    "kitchen": "visible in photo",
+    "bathrooms": "visible in photo",
+    "flooring_interior_finishes": "visible in photo",
+    "cosmetic_maintenance": "visible in photo",
+    "functional_layout": "visible in photo",
+    "natural_light": "visible in photo",
+    "exterior_curb_appeal": "visible in photo",
+    "basement": "visible in photo",
+    "outdoor_space": "visible in photo",
+    "overall_visual_finish": "visible in photo",
+    "marketing_presentation": "visible in photo"
+   }
+  },
+  {
+   "mls_number": "C1",
+   "role": "primary_comp",
+   "photos_available": 30,
+   "photos_reviewed": 30,
+   "rooms_areas_reviewed": [
+    "kitchen"
+   ],
+   "historical_photos_used": false,
+   "confidence": "moderate",
+   "staging_or_distortion": {},
+   "description_conflicts": [],
+   "outstanding_verification_questions": [],
+   "ratings": {
+    "kitchen": 4,
+    "bathrooms": 4,
+    "flooring_interior_finishes": 4,
+    "cosmetic_maintenance": 4,
+    "functional_layout": 4,
+    "natural_light": 4,
+    "exterior_curb_appeal": 4,
+    "basement": 4,
+    "outdoor_space": 4,
+    "overall_visual_finish": 4,
+    "marketing_presentation": 4
+   },
+   "rating_evidence": {
+    "kitchen": "visible in photo",
+    "bathrooms": "visible in photo",
+    "flooring_interior_finishes": "visible in photo",
+    "cosmetic_maintenance": "visible in photo",
+    "functional_layout": "visible in photo",
+    "natural_light": "visible in photo",
+    "exterior_curb_appeal": "visible in photo",
+    "basement": "visible in photo",
+    "outdoor_space": "visible in photo",
+    "overall_visual_finish": "visible in photo",
+    "marketing_presentation": "visible in photo"
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "comp_mls": "C1",
+   "category": "kitchen",
+   "classification": "superior",
+   "evidence": "C1 integrated panel appliances and full-height cabinetry; subject standard cabinets"
+  }
+ ]
+}

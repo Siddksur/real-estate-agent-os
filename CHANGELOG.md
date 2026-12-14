@@ -2,6 +2,27 @@
 
 All notable changes. Versions follow semantic versioning: MAJOR (breaking, re-install agents), MINOR (new skills or fields, may ask new interview questions), PATCH (fixes and wording).
 
+## 1.2.0
+
+### Added
+- **Listing Coordinator** (8th agent). Listing research, property and MLS history, quick and full CMAs with pricing scenarios, hyperlocal street, building and neighbourhood intelligence, comparables, active-competition and stale-listing reviews, photo-based property assessment, seller reports and market updates, and learning from agent corrections and actual sale outcomes. Draft-only; the MLS is strictly read-only; it never invents numbers. Reports to the Chief of Staff; coordinates with the Deals Coordinator and the Marketing Manager. Created last (create_order 8).
+- Skill **re-listing-intelligence** (generalized from the source team's listing skill): routing table, reference playbooks (MLS research, comparable selection, valuation, statistics, hyperlocal intelligence, monitoring, knowledge base, reporting, visual assessment), CMA and seller-report templates, record templates, seven market-neutral Python helper scripts and 25 offline tests. The scripts contain no MLS endpoints; they compute from JSON the agent has gathered and verified.
+- Optional routine template **weekly-listing-scan**: off by default; created only when the owner asks the Chief of Staff.
+- Interview: Card 15 (Listings and CMAs, 6 questions) and question 12.5 (MLS system); the helper choice is split into questions 5.2 and 5.3 so each stays at 6 options or fewer; the confirm card is now Card 16. Estimated time about 11 to 16 minutes.
+- New profile fields: `mls_system_name`, `mls_board_name`, `service_areas`, `listing_property_types`, `cma_style`, `cma_audience`, `cma_pricing_format`; derived `market_city`, `currency_code`, `area_unit`, `listing_scan_cron` and the three peer-agent-id placeholders.
+- **Update packs** (updates/1.1.0.md, updates/1.2.0.md) and a rewritten UPDATE.md that adds a new agent to an existing install: ask only the new cards, install only new or changed skills, create only the new agent (silent, same sidebar section), update the Chief of Staff roster and add a line to the affected agents (by edit, by message, or exact text for the client to paste), send the new agent its team ids, record the new version and run a read-only check. Existing agents and routines are never deleted, recreated or touched.
+
+### Changed
+- The Chief of Staff, Deals Coordinator and Marketing Manager specs and the re-cos-delegation skill know the Listing Coordinator (routing for listing and CMA requests; handoffs both ways).
+- INSTALL.md Step 7 fills peer-id placeholders; Step 8 now also sends peer ids to the Deals Coordinator, Marketing Manager and Listing Coordinator (one confirming line each; no messages to the client).
+- integrations/mls.md has a Listing Coordinator section (read-only research, photo viewing, licensing, sign-in codes only with the client's consent).
+- Tests: verify-install row 8 and smoke-test item 10 cover the Listing Coordinator.
+
+### Notes and limits
+- MLS login always comes from the client's vault or the platform's sign-in tools. One-time codes are read from the client's email only if they set up forwarding and consented; otherwise the agent asks once.
+- The skill is region-neutral: statistics publishers, planning, school, flood and condo-disclosure sources are discovered per region (marked "adapt to your board"). Helper scripts need Python 3.10+ and are unit-agnostic (field names say sqft; use one unit consistently).
+- The platform may not allow editing an existing agent's instructions; the update flow then falls back to a message the agent saves to memory, or exact text for the client to paste.
+
 ## 1.1.0
 
 ### Changed

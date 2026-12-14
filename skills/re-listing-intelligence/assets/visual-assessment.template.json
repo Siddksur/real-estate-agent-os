@@ -1,0 +1,101 @@
+{
+ "effective_date": "",
+ "listings": [
+  {
+   "mls_number": "",
+   "role": "subject|primary_comp|competitor",
+   "property_id": "",
+   "address": "",
+   "listing_date": null,
+   "photo_date_range": {
+    "start": null,
+    "end": null
+   },
+   "photos_available": null,
+   "photos_reviewed": 0,
+   "photos_reviewed_method": "",
+   "rooms_areas_reviewed": [],
+   "missing_or_inaccessible_areas": [],
+   "other_visual_sources": [
+    {
+     "type": "floor_plan|virtual_tour|video|survey|other",
+     "reviewed": false,
+     "source_reference": ""
+    }
+   ],
+   "historical_photos_used": false,
+   "historical_photo_dates": [],
+   "current_condition_corroborated_by": "",
+   "observations": {
+    "exterior": [],
+    "kitchen": [],
+    "bathrooms": [],
+    "interior_living": [],
+    "bedrooms": [],
+    "basement": [],
+    "condo_specific": [],
+    "outdoor_space": []
+   },
+   "verified_material_specifications": [],
+   "ratings": {
+    "kitchen": null,
+    "bathrooms": null,
+    "flooring_interior_finishes": null,
+    "cosmetic_maintenance": null,
+    "functional_layout": null,
+    "natural_light": null,
+    "exterior_curb_appeal": null,
+    "basement": null,
+    "outdoor_space": null,
+    "overall_visual_finish": null,
+    "marketing_presentation": null
+   },
+   "rating_evidence": {
+    "kitchen": "",
+    "bathrooms": "",
+    "flooring_interior_finishes": "",
+    "cosmetic_maintenance": "",
+    "functional_layout": "",
+    "natural_light": "",
+    "exterior_curb_appeal": "",
+    "basement": "",
+    "outdoor_space": "",
+    "overall_visual_finish": "",
+    "marketing_presentation": ""
+   },
+   "confidence": "low|moderate|high",
+   "confidence_reason": "",
+   "staging_or_distortion": {
+    "virtually_staged": false,
+    "digitally_altered": false,
+    "wide_angle_or_enhanced": false,
+    "furnished_or_decorated": false,
+    "notes": ""
+   },
+   "description_conflicts": [
+    {
+     "claim": "",
+     "visual_finding": "",
+     "resolved": false
+    }
+   ],
+   "outstanding_verification_questions": [],
+   "retention": {
+    "photos_retained": false,
+    "basis": "",
+    "source_references": []
+   },
+   "retrieved_at": ""
+  }
+ ],
+ "comparisons": [
+  {
+   "comp_mls": "",
+   "category": "kitchen|bathrooms|interior_finishes|layout|cosmetic_condition|basement|exterior|natural_light|outdoor_space|overall_finish",
+   "classification": "superior|similar|inferior|mixed|indeterminate",
+   "evidence": "",
+   "provisional": false,
+   "alternative_evidence": ""
+  }
+ ]
+}

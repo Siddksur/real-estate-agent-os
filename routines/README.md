@@ -12,5 +12,6 @@ Each file is one routine. Placeholders come from the client profile. Cron fields
 | weekly-opportunity-report.md | CRM Opportunities | Monday 9:00 AM |
 | weekly-deal-of-the-week.md | Deal of the Week | Wednesday 8:30 AM |
 | monthly-brokerage-update-scan.md | Marketing Manager | 5th of each month, 9:00 AM |
+| weekly-listing-scan.md | Listing Coordinator | Monday 8:00 AM, **OFF by default**: created only when the owner asks the Chief of Staff |
 
 Turning profile answers into cron: "weekdays at 7:30" = `30 7 * * 1-5`; "every day at 8:30 pm" = `30 20 * * *`; "Sundays at 5 pm" = `0 17 * * 0`; "the 5th at 9" = `0 9 5 * *`.

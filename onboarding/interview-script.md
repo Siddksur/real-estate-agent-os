@@ -2,7 +2,7 @@
 
 Run with the skill re-onboarding-interview, on the installing bot only (the original bot the client talks to). The installing bot asks every question itself. It creates no agents, installs no routines and messages no other agent until the interview is complete or the client explicitly skips the remaining questions.
 
-Length (full team, all stages): **15 question cards and up to 7 short typed questions**, about 80 taps plus a few typed lines. **About 10 to 15 minutes** for most clients (plus reading the email-scan summary). Clients who choose fewer helpers skip the matching cards. It can pause and resume.
+Length (full team, all stages): **16 question cards and up to 7 short typed questions**, about 85 taps plus a few typed lines. **About 11 to 16 minutes** for most clients (plus reading the email-scan summary). Clients who choose fewer helpers skip the matching cards. It can pause and resume.
 
 ## How to ask
 
@@ -104,7 +104,8 @@ Before the card, if typed questions T4 and T5 were answered, name the helpers yo
 | Q | Prompt | Type | Options (stored value) | Saves to |
 |---|---|---|---|---|
 | 5.1 | What takes up most of your time in a normal week? | MS, AC | Lead follow-up / Deal paperwork / Email and admin / Social media and content / Showings and driving / Marketing and events | `time_sinks` |
-| 5.2 | Which helpers do you want? Chief of Staff is always included. | MS | CRM Opportunities / Content & Social / Marketing Manager / Deals Coordinator / Deal of the Week / Video Editor | `enabled_agents` (keys crm, content, marketing, deals, dotw, video) |
+| 5.2 | Which helpers for leads, listings and deals? Chief of Staff is always included. | MS | CRM Opportunities / Listing Coordinator / Deals Coordinator / Deal of the Week | `enabled_agents` (keys crm, listing, deals, dotw) |
+| 5.3 | Which helpers for content and marketing? | MS | Content & Social / Marketing Manager / Video Editor | `enabled_agents` (keys content, marketing, video; merge with 5.2 into one list) |
 
 ## Card 6. Stage 4: Briefings and reminders
 
@@ -171,7 +172,7 @@ Before the card, if typed questions T4 and T5 were answered, name the helpers yo
 
 Parsing 11.1 and 11.2: `crm_primary` = 11.2's choice if it names one of the CRMs chosen in 11.1; otherwise the only CRM chosen, otherwise the first chosen. `crm_secondary` = the other chosen CRMs, comma-separated, or "none". If 11.1 is "None": both "none".
 
-## Card 12. Stage 7: MLS and deal files (when: dotw or deals)
+## Card 12. Stage 7: MLS and deal files (when: dotw, deals or listing; 12.3 and 12.4 only when deals)
 
 | Q | Prompt | Type | Options (stored value) | Saves to |
 |---|---|---|---|---|
@@ -179,6 +180,7 @@ Parsing 11.1 and 11.2: `crm_primary` = 11.2's choice if it names one of the CRMs
 | 12.2 | How does the MLS sign you in? | single, AC | Password only / Password plus text code / Password plus email code / Authenticator app / Not sure | `mls_login_method` |
 | 12.3 | Where do you keep deal files? (when: deals) | single, AC | Google Drive / Dropbox / OneDrive / Brokerage system / Email only | `deals_storage`; folder name from custom text → `deals_folder` |
 | 12.4 | Which systems does every deal use? (when: deals) | MS, AC | Board or association forms / E-signature platform / Brokerage deal submission / Lawyer or title company portal / Not sure | `standard_forms`; the brokerage submission item also → `brokerage_deal_system` |
+| 12.5 | Which website or system do you use to search the MLS? (when: dotw, deals or listing) | single, AC | Matrix / Paragon / Flexmls / Bright MLS / I'll type it / Not sure | `mls_system_name` |
 
 The MLS name is free text, so if 12.1 is skipped or not typed, ask once at the end of the stage: "What's the name of your MLS?" If `deals_folder` is empty, ask for the folder link when connecting storage (INSTALL.md Step 9).
 
@@ -202,20 +204,33 @@ The MLS name is free text, so if 12.1 is skipped or not typed, ask once at the e
 | 14.1 | Any marketing budget guidance? | single, AC | Ask me before any spend / Small budget, propose first / I'll describe | `marketing_budget` |
 | 14.2 | What kinds of client or community events do you like? | MS, AC | Client appreciation / Open houses / Seminars or webinars / Community events / None for now | `event_preferences` |
 
-## Card 15. Stage 8: Confirm and hand over
-
-Before the card, send the setup summary as a normal message: agents, starting routines with times, connectors to connect.
+## Card 15. Stage 7: Listings and CMAs (when: listing)
 
 | Q | Prompt | Type | Options (stored value) | Saves to |
 |---|---|---|---|---|
-| 15.1 | What would you like to call your Chief of Staff? | single, AC | Chief of Staff / I'll type a name | `cos_display_name` |
-| 15.2 | Ready for me to build this setup? | single, AC | Yes, build it (→ yes) / I want changes (type them) | `install_confirmed` |
-| 15.3 | Nothing is sent, posted or changed outside without your yes. OK? | single | Yes (→ always) | `approval_rule` |
+| 15.1 | Do you list homes outside your main market areas? | single, AC | No, the same areas (→ market_areas) / Yes, nearby towns (type them) | `service_areas` |
+| 15.2 | Which property types do you list most? | MS, AC | Detached or single-family / Condos or apartments / Townhouses / Multi-unit or investment / Luxury / Rural or land | `listing_property_types` |
+| 15.3 | Which board or association publishes your official market statistics? | single, AC | Same as my MLS (→ mls_name) / I'll type it / Not sure (→ the MLS's public reports) | `mls_board_name` |
+| 15.4 | What CMA style do you prefer? | single | Quick one-page range / Full detailed report / Quick first, full on request / Ask me each time | `cma_style` |
+| 15.5 | Who sees your CMAs? | single | Just me (internal) / Internal plus a seller-friendly version / Ask me each time | `cma_audience` |
+| 15.6 | How should pricing advice be shown? | single, AC | One recommended range / Three scenarios (competitive, market, aspirational) / Range, then I decide the ask | `cma_pricing_format` |
 
-If 15.2 asks for changes, make them in the profile, show the summary again and resend only 15.2.
+Notes: MLS name, sign-in method and MLS system are asked once on Card 12 and are not repeated here. The optional weekly listing scan is not asked; it stays off until the client asks the Chief of Staff for it. If the MLS name is still unknown after Card 12, ask once as a typed sentence.
+
+## Card 16. Stage 8: Confirm and hand over
+
+Before the card, send the setup summary as a normal message: agents, starting routines with times, connectors to connect. Mention that optional routines (for example the weekly listing scan) stay off until the client asks for them.
+
+| Q | Prompt | Type | Options (stored value) | Saves to |
+|---|---|---|---|---|
+| 16.1 | What would you like to call your Chief of Staff? | single, AC | Chief of Staff / I'll type a name | `cos_display_name` |
+| 16.2 | Ready for me to build this setup? | single, AC | Yes, build it (→ yes) / I want changes (type them) | `install_confirmed` |
+| 16.3 | Nothing is sent, posted or changed outside without your yes. OK? | single | Yes (→ always) | `approval_rule` |
+
+If 15.2 asks for changes, make them in the profile, show the summary again and resend only 16.2.
 
 ## Field coverage
-All 77 interview fields are asked above: 15 cards and 7 typed questions. New in v1.1.0 (optional, filled only when the client types an exact number): `years_in_business_exact`, `team_size`, `team_size_exact`, `deals_closed_range`, `deals_closed_exact`, `deals_active_range`, `deals_active_exact`, `posts_per_week_exact`, `dotw_price_cap_exact`.
+All 93 interview fields are asked above: 16 cards and 7 typed questions. New in v1.2.0 (Listing Coordinator): `mls_system_name`, `mls_board_name`, `service_areas`, `listing_property_types`, `cma_style`, `cma_audience`, `cma_pricing_format`. New in v1.1.0 (optional, filled only when the client types an exact number): `years_in_business_exact`, `team_size`, `team_size_exact`, `deals_closed_range`, `deals_closed_exact`, `deals_active_range`, `deals_active_exact`, `posts_per_week_exact`, `dotw_price_cap_exact`.
 
 ## Derived fields (computed, not asked)
 - `briefing_cron`, `evening_briefing_cron`, `digest_cron`, `content_plan_cron`, `filming_reminder_cron`, `opportunity_report_cron`, `dotw_cron`, `brokerage_scan_cron`: from the times and days above (routines/README.md shows the conversion).
@@ -223,4 +238,4 @@ All 77 interview fields are asked above: 15 cards and 7 typed questions. New in 
 - `cos_agent_id`, `roster`, `section_id`, `installed_version`, `install_date`: written during install.
 
 ## After the interview
-The interview is complete when Card 15 is answered, or when the client explicitly says to skip the remaining questions. Then continue with INSTALL.md Step 4.
+The interview is complete when Card 16 is answered, or when the client explicitly says to skip the remaining questions. Then continue with INSTALL.md Step 4.

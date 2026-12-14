@@ -1,7 +1,7 @@
 # Machine-readable manifest. INSTALL.md and UPDATE.md read this file.
-version: 1.1.0
+version: 1.2.0
 min_interview_version: 1   # v1 profiles stay valid; v1.1 adds optional *_exact fields
-interview_format: question_cards   # onboarding/interview-script.md: 15 cards + up to 7 typed questions
+interview_format: question_cards   # onboarding/interview-script.md: 16 cards + up to 7 typed questions
 install_order_note: repo access check is INSTALL.md Step 1, before greeting and interview; questions first, no agents until the interview is complete
 profile_schema: onboarding/answers.schema.yaml
 
@@ -56,6 +56,16 @@ agents:
     skills: [re-video-editing, ghost-editor, re-draft-and-approve]
     starting_routines: []
     toolchain: toolchain/install-video-tools.sh
+  - key: listing-coordinator
+    name: "Listing Coordinator"
+    spec: agents/listing-coordinator.md
+    enabled_if: "'listing' in enabled_agents"      # works without MLS access from client-provided exports, labelled "no live MLS verification"
+    create_order: 8                                # after the Chief of Staff and the other specialists, so the Deals Coordinator and Marketing Manager ids are known
+    skills: [re-listing-intelligence, re-draft-and-approve]
+    starting_routines: []
+    optional_routines: [weekly-listing-scan]       # OFF by default; created only when the owner asks the Chief of Staff
+    peers: [deals-coordinator, marketing-manager]  # their ids are sent to it after install (INSTALL.md Step 8)
+    added_in: 1.2.0
 
 skills:   # folder name == skill name
   - re-onboarding-interview     # used by the front-door setup bot
@@ -70,6 +80,7 @@ skills:   # folder name == skill name
   - re-deal-coordination
   - re-deal-of-the-week
   - re-video-editing
+  - re-listing-intelligence
   - re-draft-and-approve
   - ghost-editor                 # pointer to an MIT-licensed open-source project
 
@@ -82,6 +93,13 @@ routines:
   - routines/weekly-opportunity-report.md
   - routines/weekly-deal-of-the-week.md
   - routines/monthly-brokerage-update-scan.md
+  - routines/weekly-listing-scan.md          # optional, off by default
+
+updates:                      # update packs for existing installs (UPDATE.md)
+  - version: 1.1.0
+    pack: updates/1.1.0.md
+  - version: 1.2.0
+    pack: updates/1.2.0.md
 
 connectors:
   required: [email, calendar]

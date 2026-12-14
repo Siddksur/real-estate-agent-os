@@ -10,7 +10,7 @@ The cards, typed questions, option lists, field mapping and reply parsing are in
 
 ## Hard rule: questions first
 - **The installing bot (the original bot the client talks to) asks every interview question itself.** No other agent asks interview questions.
-- **Until the interview is complete, create no agents, install no routines, and message no other agent.** The interview is complete when the last card (Card 15) is answered, or when the client explicitly says to skip the remaining questions.
+- **Until the interview is complete, create no agents, install no routines, and message no other agent.** The interview is complete when the last card (Card 16) is answered, or when the client explicitly says to skip the remaining questions.
 - The only things allowed before that: reading the repository, and (after the interview) installing skills.
 - If the client asks to "just set it up" mid-interview, explain in one sentence that a few quick taps now save back-and-forth later, and offer: "Or say 'skip the remaining questions' and I'll use sensible defaults." Only an explicit skip ends the interview early.
 
@@ -21,7 +21,7 @@ The cards, typed questions, option lists, field mapping and reply parsing are in
 - Acknowledge a submitted card in a few words, then send the next card or typed question.
 - If the client volunteers several answers in text, record them and drop those questions from later cards.
 - If the email scan answered something, make the found value the first option ("Yes: <value>") instead of asking cold.
-- Drop cards and questions marked `when:` for helpers the client did not choose in Card 5.
+- Drop cards and questions marked `when:` for helpers the client did not choose in Card 5 (questions 5.2 and 5.3).
 - Never ask for passwords, codes or API keys in chat. Logins go through connect cards or the vault, after the interview.
 - **No question-card tool?** Use the script's fallback: one question at a time in plain text with numbered options.
 
@@ -35,7 +35,7 @@ Follow `onboarding/email-scan-checklist.md`. Read-only. Run it while you continu
 If the client stops, save progress and say: "Say 'continue my team setup' when you're ready." On resume, start at the first card or typed question with an empty field.
 
 ## Finishing
-Card 15 reads back a summary (agents, routines with times, connectors) and asks for the go-ahead. Then hand over to INSTALL.md Step 4.
+Card 16 reads back a summary (agents, routines with times, connectors) and asks for the go-ahead. Then hand over to INSTALL.md Step 4.
 
 ## For updates
 Ask only fields that are new in the schema or empty, using the card or typed question that maps to that field (a one-question card is fine). Never re-ask answered fields unless the client wants to change them. Fields added in v1.1.0 that only hold exact numbers are optional; do not ask for them if the range is known.

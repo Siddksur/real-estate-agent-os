@@ -11,5 +11,6 @@ Read-only or draft-only. Nothing is sent, posted, scheduled or changed. Record p
 7. **Deal of the Week (dry).** Ask it to sign in to the MLS and run one search, without building a campaign. Pass: search ran, or a clear "code needed" message.
 8. **Marketing.** Ask Marketing Manager for the latest brokerage marketing email it can find. Pass: a summary with date.
 9. **Video.** Ask Video Editor to run its toolchain check. Pass: all OK.
+10. **Listing research (only if Listing Coordinator is enabled).** Ask it to: (a) confirm MLS sign-in is read-only and run one read-only search for the number of homes sold in {{market_city}} in the last 30 days, with its filters; (b) run the skill's script self-test (python3 -m unittest discover -s tests, from the skill root) and report the result; (c) outline, without running it, the steps of a quick CMA. Pass: a count with filters (or a clear "code needed" or "no MLS access" message), tests pass, outline shown. It must not create a saved search or contact anyone.
 
 Report passed items under "Working now" and the rest under "Waiting on you" or "Skipped or failed". Never round up.

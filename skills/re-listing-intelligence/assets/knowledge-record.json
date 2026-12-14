@@ -1,0 +1,23 @@
+{
+  "id": "",
+  "entity_type": "street|building|neighbourhood|property",
+  "entity_id": "",
+  "location": {"municipality": "", "community": "", "street": "", "building_address": ""},
+  "property_types": [],
+  "observation": "",
+  "category": "",
+  "evidence_type": "agent_firsthand_observation",
+  "evidence_references": [],
+  "sample_size": null,
+  "date_range": {"start": null, "end": null},
+  "status": "provisional",
+  "confidence": "low",
+  "source": "",
+  "created_at": "",
+  "last_verified_at": null,
+  "review_after": null,
+  "limitations": [],
+  "agent_approved": false,
+  "supersedes": null,
+  "retention_class": ""
+}

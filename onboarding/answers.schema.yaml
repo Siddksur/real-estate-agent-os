@@ -1,7 +1,7 @@
 # Client profile schema. The installer writes re-team/client-profile.yaml with these keys.
 # Every {{placeholder}} in agents/, skills/ and routines/ must be a key here.
 # memory: yes -> also save one short memory fact. Never store passwords, codes or API keys here.
-schema_version: 2   # v1.1.0: range fields store the range label; exact numbers typed by the client go in *_exact fields
+schema_version: 3   # v1.1.0: range fields store the range label; exact numbers typed by the client go in *_exact fields
 fields:
   agent_full_name:
     stage: "Stage 1"
@@ -133,7 +133,7 @@ fields:
     memory: yes
   enabled_agents:
     stage: "Stage 3"
-    question: "Based on that, I suggest these helpers: [list]. Which do you want?"
+    question: "Which helpers do you want? (keys: crm, listing, deals, dotw, content, marketing, video)"
     default: ""
     memory: yes
   briefing_time:
@@ -318,13 +318,13 @@ fields:
   mls_name:
     stage: "Stage 7"
     question: "Which MLS do you use, and how does it sign you in? (password only, text code, email code, authenticator app)"
-    asked_when: "dotw|deals"
+    asked_when: "dotw|deals|listing"
     default: ""
     memory: yes
   mls_login_method:
     stage: "Stage 7"
     question: "Which MLS do you use, and how does it sign you in? (password only, text code, email code, authenticator app)"
-    asked_when: "dotw|deals"
+    asked_when: "dotw|deals|listing"
     default: ""
     memory: no
   deals_storage:
@@ -470,6 +470,49 @@ fields:
     stage: "Stage 7"
     default: ""
     memory: no
+# Added in v1.2.0 (Listing Coordinator). Asked only when 'listing' is in enabled_agents.
+  mls_system_name:
+    stage: "Stage 7"
+    question: "Which website or system do you use to search the MLS?"
+    asked_when: "dotw|deals|listing"
+    default: "(not provided)"
+    memory: yes
+  mls_board_name:
+    stage: "Stage 7"
+    question: "Which board or association publishes your official market statistics?"
+    asked_when: "listing"
+    default: "(mls_name)"
+    memory: no
+  service_areas:
+    stage: "Stage 7"
+    question: "Do you list homes outside your main market areas?"
+    asked_when: "listing"
+    default: "(market_areas)"
+    memory: yes
+  listing_property_types:
+    stage: "Stage 7"
+    question: "Which property types do you list most?"
+    asked_when: "listing"
+    default: "(not provided)"
+    memory: no
+  cma_style:
+    stage: "Stage 7"
+    question: "What CMA style do you prefer?"
+    asked_when: "listing"
+    default: "Quick first, full on request"
+    memory: yes
+  cma_audience:
+    stage: "Stage 7"
+    question: "Who sees your CMAs?"
+    asked_when: "listing"
+    default: "Internal plus a seller-friendly version"
+    memory: no
+  cma_pricing_format:
+    stage: "Stage 7"
+    question: "How should pricing advice be shown?"
+    asked_when: "listing"
+    default: "Three scenarios (competitive, market, aspirational)"
+    memory: no
 derived:
   briefing_cron: "from briefing_time + briefing_days"
   evening_briefing_cron: "from evening_briefing_time (skip routine if none)"
@@ -492,4 +535,11 @@ derived:
   last_update: "date of last update"
   connectors: "map of connector -> connected | skipped"
   routines: "map of routine -> owner, schedule, id, status"
+  market_city: "main city or municipality: market_name, or its first city if several"
+  currency_code: "the ISO currency code of the jurisdiction (for example USD); ask once if unsure"
+  area_unit: "sq ft for Canada and the United States, otherwise sq m"
+  listing_scan_cron: "optional routine, off by default; default 0 8 * * 1, only if the owner asks the Chief of Staff for it"
+  deals_coordinator_agent_id: "id from CreateAgent for the Deals Coordinator, or '(not installed)'"
+  marketing_manager_agent_id: "id from CreateAgent for the Marketing Manager, or '(not installed)'"
+  listing_coordinator_agent_id: "id from CreateAgent for the Listing Coordinator, or '(not installed)'; sent to peers after install"
   vendor_name: "licensor name, filled by the vendor before release (LICENSE.md only)"

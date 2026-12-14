@@ -1,0 +1,92 @@
+{
+ "listings": [
+  {
+   "mls_number": "S1",
+   "role": "subject",
+   "photos_available": 25,
+   "photos_reviewed": 0,
+   "rooms_areas_reviewed": [
+    "kitchen"
+   ],
+   "historical_photos_used": false,
+   "confidence": "low",
+   "staging_or_distortion": {},
+   "description_conflicts": [],
+   "outstanding_verification_questions": [],
+   "ratings": {
+    "kitchen": null,
+    "bathrooms": null,
+    "flooring_interior_finishes": null,
+    "cosmetic_maintenance": null,
+    "functional_layout": null,
+    "natural_light": null,
+    "exterior_curb_appeal": null,
+    "basement": null,
+    "outdoor_space": null,
+    "overall_visual_finish": null,
+    "marketing_presentation": null
+   },
+   "rating_evidence": {
+    "kitchen": "",
+    "bathrooms": "",
+    "flooring_interior_finishes": "",
+    "cosmetic_maintenance": "",
+    "functional_layout": "",
+    "natural_light": "",
+    "exterior_curb_appeal": "",
+    "basement": "",
+    "outdoor_space": "",
+    "overall_visual_finish": "",
+    "marketing_presentation": ""
+   }
+  },
+  {
+   "mls_number": "C1",
+   "role": "primary_comp",
+   "photos_available": 30,
+   "photos_reviewed": 30,
+   "rooms_areas_reviewed": [
+    "kitchen"
+   ],
+   "historical_photos_used": false,
+   "confidence": "moderate",
+   "staging_or_distortion": {},
+   "description_conflicts": [],
+   "outstanding_verification_questions": [],
+   "ratings": {
+    "kitchen": 3,
+    "bathrooms": 3,
+    "flooring_interior_finishes": 3,
+    "cosmetic_maintenance": 3,
+    "functional_layout": 3,
+    "natural_light": 3,
+    "exterior_curb_appeal": 3,
+    "basement": 3,
+    "outdoor_space": 3,
+    "overall_visual_finish": 3,
+    "marketing_presentation": 3
+   },
+   "rating_evidence": {
+    "kitchen": "visible in photo",
+    "bathrooms": "visible in photo",
+    "flooring_interior_finishes": "visible in photo",
+    "cosmetic_maintenance": "visible in photo",
+    "functional_layout": "visible in photo",
+    "natural_light": "visible in photo",
+    "exterior_curb_appeal": "visible in photo",
+    "basement": "visible in photo",
+    "outdoor_space": "visible in photo",
+    "overall_visual_finish": "visible in photo",
+    "marketing_presentation": "visible in photo"
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "comp_mls": "C1",
+   "category": "overall_finish",
+   "classification": "superior",
+   "evidence": "listing text says custom"
+  }
+ ]
+}
