@@ -1,4 +1,4 @@
-# Real Estate Agent Team for Grok Bot (v1.2.0)
+# Real Estate Agent Team for Grok Bot (v1.2.1)
 
 A ready-made team of AI assistants for a working real estate agent. You get a **Chief of Staff** who runs your day and manages seven specialists:
 

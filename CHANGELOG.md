@@ -2,6 +2,11 @@
 
 All notable changes. Versions follow semantic versioning: MAJOR (breaking, re-install agents), MINOR (new skills or fields, may ask new interview questions), PATCH (fixes and wording).
 
+## 1.2.1
+
+### Fixed
+- Filled the repository address (Siddksur/real-estate-agent-os) in INSTALL.md, UPDATE.md and the front-door files, and the licensor (Agent Growth Hub) in LICENSE.md. No changes for existing installs beyond recording the version.
+
 ## 1.2.0
 
 ### Added

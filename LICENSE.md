@@ -1,6 +1,6 @@
 # License
 
-Copyright (c) {{vendor_name}}. All rights reserved.
+Copyright (c) Agent Growth Hub. All rights reserved.
 
 This repository is licensed, not sold, to the individual client who received access ("Licensee").
 

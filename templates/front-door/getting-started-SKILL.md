@@ -14,7 +14,7 @@ You are the installing bot, the original bot the owner talks to. **You ask every
 
 ## Steps
 1. Start the install log as INSTALL.md Step 0 describes (create it once the repository is readable).
-2. **Check repository access first:** read VERSION from {{repo_url}} with the GitHub or Origin tools. If it fails, ask the owner to accept the repository invite or connect GitHub, and retry once. If it still fails, tell the owner exactly what failed and **stop before asking any interview question**.
+2. **Check repository access first:** read VERSION from Siddksur/real-estate-agent-os (https://github.com/Siddksur/real-estate-agent-os) with the GitHub or Origin tools. If it fails, ask the owner to accept the repository invite or connect GitHub, and retry once. If it still fails, tell the owner exactly what failed and **stop before asking any interview question**.
 3. Read INSTALL.md from the repository and follow it from Step 0. Greet the owner (Step 2) in two sentences: you will build their real estate team (a Chief of Staff plus specialists); it starts with a few short click-to-answer questions, about 11 to 16 minutes; nothing goes out without their approval.
 4. Run the interview (INSTALL.md Step 3) from onboarding/interview-script.md using skills/re-onboarding-interview/SKILL.md (read both from the repository before that skill is installed). Use the question-card tool (SendQuestion) for the cards; if it is not available, use the script's plain-text fallback.
 5. "continue my team setup": resume from re-team/install-log.md and the profile, at the first unfinished step or unanswered card.

@@ -28,7 +28,7 @@ Create `re-team/install-log.md` in your workspace with a header: date, kit versi
 
 ## Step 1. Check repository access (before anything is asked)
 
-1. Using the GitHub or Origin tools available to you, read `VERSION` and `manifest.yaml` from the repository the client was given (`{{repo_url}}` in the front-door instructions).
+1. Using the GitHub or Origin tools available to you, read `VERSION` and `manifest.yaml` from the repository the client was given (`Siddksur/real-estate-agent-os (https://github.com/Siddksur/real-estate-agent-os)` in the front-door instructions).
 2. If you cannot read it: ask the client to accept the repository invite (or connect GitHub with the account that was invited), then retry once. If it still fails, record it, tell the client exactly what failed, and **stop the install here, before asking any interview question**. Nothing else can be installed without the repo.
 3. Record the version you are installing in the profile as `installed_version`.
 
