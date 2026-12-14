@@ -1,0 +1,86 @@
+# Machine-readable manifest. INSTALL.md and UPDATE.md read this file.
+version: 1.0.0
+min_interview_version: 1
+profile_schema: onboarding/answers.schema.yaml
+
+agents:
+  - key: chief-of-staff
+    name: "{{cos_display_name}}"          # default "Chief of Staff"
+    spec: agents/chief-of-staff.md
+    required: true
+    create_order: 1
+    skills: [re-cos-delegation, re-daily-briefing, re-email-triage, re-crm-logging, re-draft-and-approve]
+    starting_routines: [morning-briefing, evening-tomorrow-briefing]
+  - key: crm-opportunities
+    name: "CRM Opportunities"
+    spec: agents/crm-opportunities.md
+    enabled_if: "'crm' in enabled_agents and crm_primary != 'none'"
+    create_order: 2
+    skills: [re-crm-opportunities, re-crm-logging, re-draft-and-approve]
+    starting_routines: [weekly-opportunity-report]
+  - key: content-and-social
+    name: "Content & Social"
+    spec: agents/content-and-social.md
+    enabled_if: "'content' in enabled_agents"
+    create_order: 3
+    skills: [re-content-planning, re-social-publishing, re-draft-and-approve]
+    starting_routines: [weekly-content-plan, filming-reminder]
+  - key: marketing-manager
+    name: "Marketing Manager"
+    spec: agents/marketing-manager.md
+    enabled_if: "'marketing' in enabled_agents"
+    create_order: 4
+    skills: [re-marketing-ops, re-draft-and-approve]
+    starting_routines: [monthly-brokerage-update-scan]
+  - key: deals-coordinator
+    name: "Deals Coordinator"
+    spec: agents/deals-coordinator.md
+    enabled_if: "'deals' in enabled_agents"
+    create_order: 5
+    skills: [re-deal-coordination, re-crm-logging, re-email-triage, re-draft-and-approve]
+    starting_routines: [deal-deadline-digest]
+  - key: deal-of-the-week
+    name: "Deal of the Week"
+    spec: agents/deal-of-the-week.md
+    enabled_if: "'dotw' in enabled_agents and mls_name != 'none'"
+    create_order: 6
+    skills: [re-deal-of-the-week, re-draft-and-approve]
+    starting_routines: [weekly-deal-of-the-week]
+  - key: video-editor
+    name: "Video Editor"
+    spec: agents/video-editor.md
+    enabled_if: "'video' in enabled_agents"
+    create_order: 7
+    skills: [re-video-editing, ghost-editor, re-draft-and-approve]
+    starting_routines: []
+    toolchain: toolchain/install-video-tools.sh
+
+skills:   # folder name == skill name
+  - re-onboarding-interview     # used by the front-door setup bot
+  - re-cos-delegation
+  - re-daily-briefing
+  - re-email-triage
+  - re-crm-logging
+  - re-crm-opportunities
+  - re-content-planning
+  - re-social-publishing
+  - re-marketing-ops
+  - re-deal-coordination
+  - re-deal-of-the-week
+  - re-video-editing
+  - re-draft-and-approve
+  - ghost-editor                 # pointer to an MIT-licensed open-source project
+
+routines:
+  - routines/morning-briefing.md
+  - routines/evening-tomorrow-briefing.md
+  - routines/deal-deadline-digest.md
+  - routines/weekly-content-plan.md
+  - routines/filming-reminder.md
+  - routines/weekly-opportunity-report.md
+  - routines/weekly-deal-of-the-week.md
+  - routines/monthly-brokerage-update-scan.md
+
+connectors:
+  required: [email, calendar]
+  optional: [crm, drive, mls_browser_login, social, github_for_updates]

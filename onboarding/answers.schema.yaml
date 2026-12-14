@@ -1,0 +1,452 @@
+# Client profile schema. The installer writes re-team/client-profile.yaml with these keys.
+# Every {{placeholder}} in agents/, skills/ and routines/ must be a key here.
+# memory: yes -> also save one short memory fact. Never store passwords, codes or API keys here.
+schema_version: 1
+fields:
+  agent_full_name:
+    stage: "Stage 1"
+    question: "What's your full name, and what should your assistants call you?"
+    default: ""
+    memory: yes
+  agent_first_name:
+    stage: "Stage 1"
+    question: "What's your full name, and what should your assistants call you?"
+    default: ""
+    memory: yes
+  signoff_name:
+    stage: "Stage 1"
+    question: "How do you sign off emails to clients? (for example just your first name)"
+    default: "(agent_first_name)"
+    memory: no
+  team_name:
+    stage: "Stage 1"
+    question: "Do you work under a team name? If so, what is it?"
+    default: "(agent_full_name)"
+    memory: yes
+  brokerage_name:
+    stage: "Stage 1"
+    question: "Which brokerage are you with, and what exact name and wording must appear in your ads?"
+    default: ""
+    memory: yes
+  brokerage_legal_line:
+    stage: "Stage 1"
+    question: "Which brokerage are you with, and what exact name and wording must appear in your ads?"
+    default: ""
+    memory: yes
+  brokerage_address:
+    stage: "Stage 1"
+    question: "What office address should appear in email footers?"
+    default: ""
+    memory: no
+  jurisdiction:
+    stage: "Stage 1"
+    question: "Which country and province or state do you work in?"
+    default: ""
+    memory: yes
+  market_name:
+    stage: "Stage 1"
+    question: "What market do you serve, and which neighbourhoods or towns matter most?"
+    default: ""
+    memory: yes
+  market_areas:
+    stage: "Stage 1"
+    question: "What market do you serve, and which neighbourhoods or towns matter most?"
+    default: ""
+    memory: yes
+  timezone:
+    stage: "Stage 1"
+    question: "Which timezone are you in? (I'll suggest one from your location)"
+    default: ""
+    memory: yes
+  years_in_business:
+    stage: "Stage 1"
+    question: "How long have you been in real estate?"
+    default: "(not provided)"
+    memory: yes
+  team_members:
+    stage: "Stage 1"
+    question: "Do you work solo or with a team? Who else helps (admin, partner agents, marketing)?"
+    default: ""
+    memory: yes
+  deal_volume:
+    stage: "Stage 1"
+    question: "Roughly how many deals did you close in the last 12 months, and how many are active right now?"
+    default: ""
+    memory: yes
+  deal_scope:
+    stage: "Stage 1"
+    question: "Tell me about your current pipeline: active buyers, listings, and deals under contract. Which of these should I track?"
+    default: ""
+    memory: yes
+  work_email:
+    stage: "Stage 2"
+    question: "Which email account do you use for real estate work? (Gmail/Google Workspace or Outlook)"
+    default: ""
+    memory: yes
+  email_provider:
+    stage: "Stage 2"
+    question: "Which email account do you use for real estate work? (Gmail/Google Workspace or Outlook)"
+    default: ""
+    memory: no
+  email_scan_permission:
+    stage: "Stage 2"
+    question: "May I read the last 12 months of that inbox to learn your business? I only read; nothing is sent or changed."
+    default: "no"
+    memory: no
+  scan_exclusions:
+    stage: "Stage 2"
+    question: "Is there anyone or anything I should not read? (for example a personal label or a family member)"
+    default: "none"
+    memory: yes
+  email_scan_summary:
+    stage: "Stage 2"
+    question: "(After the scan) Here's what I learned: [5 to 8 bullets]. Is anything wrong or missing?"
+    default: ""
+    memory: yes
+  calendar_account:
+    stage: "Stage 2"
+    question: "Which calendar holds your appointments? And how long are your usual meetings?"
+    default: ""
+    memory: yes
+  default_meeting_minutes:
+    stage: "Stage 2"
+    question: "Which calendar holds your appointments? And how long are your usual meetings?"
+    default: "30"
+    memory: no
+  pain_points:
+    stage: "Stage 3"
+    question: "What are you struggling with most in the business right now?"
+    default: ""
+    memory: yes
+  time_sinks:
+    stage: "Stage 3"
+    question: "What takes up most of your time in a normal week?"
+    default: ""
+    memory: yes
+  dislikes:
+    stage: "Stage 3"
+    question: "Which tasks do you dislike doing?"
+    default: ""
+    memory: yes
+  enabled_agents:
+    stage: "Stage 3"
+    question: "Based on that, I suggest these helpers: [list]. Which do you want?"
+    default: ""
+    memory: yes
+  briefing_time:
+    stage: "Stage 4"
+    question: "When should your morning briefing arrive, and on which days?"
+    default: "7:30 AM"
+    memory: yes
+  briefing_days:
+    stage: "Stage 4"
+    question: "When should your morning briefing arrive, and on which days?"
+    default: "weekdays"
+    memory: no
+  evening_briefing_time:
+    stage: "Stage 4"
+    question: "Would you like a short 'tomorrow' briefing in the evening? If so, what time?"
+    default: "none"
+    memory: no
+  reminder_frequency:
+    stage: "Stage 4"
+    question: "Beyond briefings, how often do you want reminders?"
+    default: "only urgent items between briefings"
+    memory: no
+  quiet_hours:
+    stage: "Stage 4"
+    question: "Any quiet hours when the team should never message you?"
+    default: "9:00 PM to 7:00 AM"
+    memory: yes
+  digest_time:
+    stage: "Stage 4"
+    question: "(If Deals Coordinator) When should the deal deadline digest arrive, and how many days ahead should I warn you about deadlines?"
+    asked_when: "deals"
+    default: "8:00 AM"
+    memory: no
+  digest_days:
+    stage: "Stage 4"
+    question: "(If Deals Coordinator) When should the deal deadline digest arrive, and how many days ahead should I warn you about deadlines?"
+    asked_when: "deals"
+    default: "weekdays"
+    memory: no
+  deadline_warning_days:
+    stage: "Stage 4"
+    question: "(If Deals Coordinator) When should the deal deadline digest arrive, and how many days ahead should I warn you about deadlines?"
+    asked_when: "deals"
+    default: "3"
+    memory: no
+  filming_slots:
+    stage: "Stage 5"
+    question: "When do you set aside time to film content? (days and times)"
+    asked_when: "content|video"
+    default: ""
+    memory: yes
+  video_types:
+    stage: "Stage 5"
+    question: "What do you usually film?"
+    asked_when: "content|video"
+    default: ""
+    memory: no
+  brand_voice:
+    stage: "Stage 5"
+    question: "What do you want to be known for, and how would you describe your voice?"
+    asked_when: "content"
+    default: ""
+    memory: yes
+  topics_to_avoid:
+    stage: "Stage 5"
+    question: "Any topics or styles content should avoid?"
+    asked_when: "content"
+    default: ""
+    memory: no
+  content_ideas_seed:
+    stage: "Stage 5"
+    question: "Any content ideas you already have in mind? I'll have Content & Social build on them."
+    asked_when: "content"
+    default: ""
+    memory: yes
+  posting_schedule:
+    stage: "Stage 5"
+    question: "How many posts a week, on which platforms, and when should the weekly plan reach you?"
+    asked_when: "content"
+    default: "3 posts a week"
+    memory: yes
+  video_platforms:
+    stage: "Stage 5"
+    question: "How many posts a week, on which platforms, and when should the weekly plan reach you?"
+    asked_when: "content"
+    default: "Instagram Reels, TikTok, YouTube Shorts"
+    memory: no
+  plan_day:
+    stage: "Stage 5"
+    question: "How many posts a week, on which platforms, and when should the weekly plan reach you?"
+    asked_when: "content"
+    default: "Sunday"
+    memory: no
+  plan_time:
+    stage: "Stage 5"
+    question: "How many posts a week, on which platforms, and when should the weekly plan reach you?"
+    asked_when: "content"
+    default: "5:00 PM"
+    memory: no
+  logo_file:
+    stage: "Stage 5"
+    question: "Do you have a logo, brand colours and fonts? You can send the logo file here."
+    asked_when: "content|video|dotw"
+    default: ""
+    memory: no
+  brand_colors:
+    stage: "Stage 5"
+    question: "Do you have a logo, brand colours and fonts? You can send the logo file here."
+    asked_when: "content|video|dotw"
+    default: ""
+    memory: no
+  brand_accent_color:
+    stage: "Stage 5"
+    question: "Do you have a logo, brand colours and fonts? You can send the logo file here."
+    asked_when: "content|video|dotw"
+    default: "#C0392B"
+    memory: no
+  brand_fonts:
+    stage: "Stage 5"
+    question: "Do you have a logo, brand colours and fonts? You can send the logo file here."
+    asked_when: "content|video|dotw"
+    default: "Helvetica, Arial"
+    memory: no
+  social_channels:
+    stage: "Stage 6"
+    question: "Which social accounts do you have, and what are the handles? (Instagram, Facebook Page, TikTok, YouTube, LinkedIn)"
+    asked_when: "content"
+    default: ""
+    memory: yes
+  social_connect_now:
+    stage: "Stage 6"
+    question: "Which of these should I connect now? You'll sign in yourself on the card."
+    asked_when: "content"
+    default: ""
+    memory: no
+  social_to_create:
+    stage: "Stage 6"
+    question: "Is there a channel you don't have yet but want? I'll walk you through setting it up."
+    asked_when: "content"
+    default: ""
+    memory: no
+  auto_schedule:
+    stage: "Stage 6"
+    question: "Once you approve a weekly plan, may the team schedule those posts without asking again for each one?"
+    asked_when: "content"
+    default: "no"
+    memory: no
+  crm_primary:
+    stage: "Stage 7"
+    question: "Which CRM do you use? If more than one, which is the main one?"
+    default: ""
+    memory: yes
+  crm_secondary:
+    stage: "Stage 7"
+    question: "Which CRM do you use? If more than one, which is the main one?"
+    default: "none"
+    memory: no
+  campaign_platform:
+    stage: "Stage 7"
+    question: "Which tool sends your email campaigns and automations?"
+    default: "(crm_primary)"
+    memory: yes
+  automation_platform:
+    stage: "Stage 7"
+    question: "Which tool sends your email campaigns and automations?"
+    default: "(campaign_platform)"
+    memory: no
+  hot_lead_definition:
+    stage: "Stage 7"
+    question: "What makes a lead 'hot' for you? And do you reach out to past clients on home anniversaries?"
+    asked_when: "crm"
+    default: "stated timeline within 6 months, engaged in the last 30 days, clear intent"
+    memory: no
+  anniversary_years:
+    stage: "Stage 7"
+    question: "What makes a lead 'hot' for you? And do you reach out to past clients on home anniversaries?"
+    asked_when: "crm"
+    default: "3 to 5"
+    memory: no
+  mls_name:
+    stage: "Stage 7"
+    question: "Which MLS do you use, and how does it sign you in? (password only, text code, email code, authenticator app)"
+    asked_when: "dotw|deals"
+    default: ""
+    memory: yes
+  mls_login_method:
+    stage: "Stage 7"
+    question: "Which MLS do you use, and how does it sign you in? (password only, text code, email code, authenticator app)"
+    asked_when: "dotw|deals"
+    default: ""
+    memory: no
+  deals_storage:
+    stage: "Stage 7"
+    question: "Where do you keep deal files? (Google Drive, Dropbox, OneDrive, a brokerage system)"
+    asked_when: "deals"
+    default: ""
+    memory: yes
+  deals_folder:
+    stage: "Stage 7"
+    question: "Where do you keep deal files? (Google Drive, Dropbox, OneDrive, a brokerage system)"
+    asked_when: "deals"
+    default: ""
+    memory: no
+  standard_forms:
+    stage: "Stage 7"
+    question: "Which standard forms and brokerage systems does every deal use? (for example your board's offer forms, e-signature, the brokerage's deal-submission system)"
+    asked_when: "deals"
+    default: ""
+    memory: no
+  brokerage_deal_system:
+    stage: "Stage 7"
+    question: "Which standard forms and brokerage systems does every deal use? (for example your board's offer forms, e-signature, the brokerage's deal-submission system)"
+    asked_when: "deals"
+    default: ""
+    memory: no
+  dotw_areas:
+    stage: "Stage 7"
+    question: "For Deal of the Week: which areas, what price cap, and any areas to skip?"
+    asked_when: "dotw"
+    default: ""
+    memory: yes
+  dotw_price_cap:
+    stage: "Stage 7"
+    question: "For Deal of the Week: which areas, what price cap, and any areas to skip?"
+    asked_when: "dotw"
+    default: ""
+    memory: no
+  dotw_excluded_areas:
+    stage: "Stage 7"
+    question: "For Deal of the Week: which areas, what price cap, and any areas to skip?"
+    asked_when: "dotw"
+    default: "none"
+    memory: no
+  dotw_min_discount:
+    stage: "Stage 7"
+    question: "For Deal of the Week: which areas, what price cap, and any areas to skip?"
+    asked_when: "dotw"
+    default: "5%"
+    memory: no
+  dotw_audience_rule:
+    stage: "Stage 7"
+    question: "Who should get it, which address gets the test, which day and time should the scan run, and what's your booking link?"
+    asked_when: "dotw"
+    default: "contacts with email, excluding agents or realtors, unsubscribed and bounced"
+    memory: no
+  dotw_test_recipient:
+    stage: "Stage 7"
+    question: "Who should get it, which address gets the test, which day and time should the scan run, and what's your booking link?"
+    asked_when: "dotw"
+    default: ""
+    memory: no
+  dotw_day:
+    stage: "Stage 7"
+    question: "Who should get it, which address gets the test, which day and time should the scan run, and what's your booking link?"
+    asked_when: "dotw"
+    default: "Wednesday"
+    memory: no
+  dotw_time:
+    stage: "Stage 7"
+    question: "Who should get it, which address gets the test, which day and time should the scan run, and what's your booking link?"
+    asked_when: "dotw"
+    default: "8:30 AM"
+    memory: no
+  booking_link:
+    stage: "Stage 7"
+    question: "Who should get it, which address gets the test, which day and time should the scan run, and what's your booking link?"
+    asked_when: "dotw"
+    default: ""
+    memory: yes
+  marketing_budget:
+    stage: "Stage 7"
+    question: "(If Marketing Manager) Any marketing budget guidance, and what kinds of client or community events do you like?"
+    asked_when: "marketing"
+    default: "ask before any spend"
+    memory: no
+  event_preferences:
+    stage: "Stage 7"
+    question: "(If Marketing Manager) Any marketing budget guidance, and what kinds of client or community events do you like?"
+    asked_when: "marketing"
+    default: "(not provided)"
+    memory: no
+  cos_display_name:
+    stage: "Stage 8"
+    question: "What would you like to call your Chief of Staff?"
+    default: "Chief of Staff"
+    memory: yes
+  install_confirmed:
+    stage: "Stage 8"
+    question: "Here's your setup: [agents, routines with times, connectors]. Anything to change before I build it?"
+    default: ""
+    memory: no
+  approval_rule:
+    stage: "Stage 8"
+    question: "One last check: nothing is sent, posted or changed outside without your yes. OK?"
+    default: "always"
+    memory: no
+derived:
+  briefing_cron: "from briefing_time + briefing_days"
+  evening_briefing_cron: "from evening_briefing_time (skip routine if none)"
+  digest_cron: "from digest_time + digest_days"
+  content_plan_cron: "from plan_day + plan_time"
+  filming_reminder_cron: "30 minutes before each filming slot"
+  opportunity_report_cron: "default 0 9 * * 1"
+  dotw_cron: "from dotw_day + dotw_time"
+  brokerage_scan_cron: "default 0 9 5 * *"
+  crm_secondary_clause: "' and ' + crm_secondary, or empty"
+  dotw_subject_phrase: "default 'Deal of the'"
+  dotw_resend_hours: "default 12"
+  crm_bcc_address: "optional; CRM smart-BCC address if the client has one"
+  cos_agent_id: "id returned by CreateAgent for the Chief of Staff"
+  roster: "list of key, name, id, skills, routines (also re-team/roster.yaml)"
+  section_id: "from ListSections, or empty"
+  repo_url: "the private repository given to the client (front-door instructions)"
+  installed_version: "VERSION at install or last update"
+  install_date: "date of install"
+  last_update: "date of last update"
+  connectors: "map of connector -> connected | skipped"
+  routines: "map of routine -> owner, schedule, id, status"
+  vendor_name: "licensor name, filled by the vendor before release (LICENSE.md only)"

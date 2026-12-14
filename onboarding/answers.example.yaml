@@ -1,0 +1,74 @@
+# Fictional example only. Not a real person or business.
+agent_full_name: Sample Agent
+agent_first_name: Sample
+signoff_name: Sample
+team_name: Example Home Group
+brokerage_name: Example Realty Brokerage
+brokerage_legal_line: Example Realty Brokerage, Independently Owned and Operated
+brokerage_address: 100 Sample Street, Exampletown
+jurisdiction: Exampleland, Region A
+market_name: Exampletown metro
+market_areas: Old Town, Riverside, North Hills
+timezone: America/Chicago
+years_in_business: 5 to 10
+team_members: one buyer agent, one part-time admin
+deal_volume: 24 closed last 12 months, 4 under contract
+deal_scope: all deals where Sample is the agent of record, plus the buyer agent's deals Sample is copied on
+work_email: agent@example.com
+email_provider: Google Workspace
+email_scan_permission: "yes"
+scan_exclusions: label Personal
+calendar_account: agent@example.com
+default_meeting_minutes: 30
+pain_points: follow-up with old leads slips; no consistent content
+time_sinks: paperwork chasing, writing listing emails
+dislikes: social media captions, chasing deposits
+enabled_agents: [crm, content, deals, dotw, video]
+briefing_time: 7:30 AM
+briefing_days: weekdays
+evening_briefing_time: none
+reminder_frequency: only urgent items between briefings
+quiet_hours: 9:00 PM to 7:00 AM
+digest_time: 8:00 AM
+digest_days: weekdays
+deadline_warning_days: 3
+filming_slots: Tuesday 10:00 to 11:30 AM
+video_types: both
+brand_voice: calm, numbers-first, local expert
+topics_to_avoid: politics, rate predictions
+content_ideas_seed: first-time buyer myths; Riverside market walk
+posting_schedule: 3 posts a week
+video_platforms: Instagram Reels, TikTok
+plan_day: Sunday
+plan_time: 5:00 PM
+logo_file: re-team/brand/logo.png
+brand_colors: navy and white
+brand_accent_color: "#1F4E79"
+brand_fonts: Montserrat
+social_channels: Instagram @example.handle (connected), Facebook Page (none)
+social_connect_now: Instagram
+social_to_create: Facebook Page
+auto_schedule: "no"
+crm_primary: Follow Up Boss
+crm_secondary: none
+campaign_platform: HighLevel
+automation_platform: HighLevel
+hot_lead_definition: timeline under 6 months and replied in the last 30 days
+anniversary_years: 3 to 5
+mls_name: Example Regional MLS
+mls_login_method: password plus text code forwarded to the work inbox
+deals_storage: Google Drive
+deals_folder: Deals 2026
+standard_forms: regional board offer forms, e-signature platform
+brokerage_deal_system: brokerage deal-submission portal
+dotw_areas: Old Town, Riverside
+dotw_price_cap: 900000
+dotw_excluded_areas: none
+dotw_min_discount: 5%
+dotw_audience_rule: contacts with email, excluding agents or realtors, unsubscribed and bounced
+dotw_test_recipient: agent.test@example.com
+dotw_day: Wednesday
+dotw_time: 8:30 AM
+booking_link: https://example.com/book
+cos_display_name: Chief of Staff
+approval_rule: always

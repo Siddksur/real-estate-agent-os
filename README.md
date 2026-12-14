@@ -1,3 +1,56 @@
-# New repo
+# Real Estate Agent Team for Grok Bot (v1.0.0)
 
-This repo was created by a Cursor cloud agent.
+A ready-made team of AI assistants for a working real estate agent. You get a **Chief of Staff** who runs your day and manages six specialists:
+
+| Agent | What it does for you |
+|---|---|
+| Chief of Staff | Morning and evening briefings, email and calendar triage, keeps priorities straight, manages the other agents for you. |
+| CRM Opportunities | Finds buyers, sellers and referrals hiding in your CRM, scores them, and suggests who to re-engage. |
+| Content & Social | Weekly content plan, reel ideas, scripts, captions and posting schedule for your market. |
+| Marketing Manager | Client events, postcards, print vendors and your brokerage's marketing programs. |
+| Deals Coordinator | Every active deal on one deadline-first list: conditions, deposits, closings and missing paperwork. |
+| Deal of the Week | Each week finds one real below-market home in your market and builds a curiosity email to your list, as a draft for your approval. |
+| Video Editor | Turns your raw phone footage into finished vertical reels with captions. |
+
+**Nothing goes out without you.** Every agent drafts; you approve every email, text, post and campaign.
+
+## How it works
+
+1. You open the template link. A setup assistant greets you.
+2. It interviews you one question at a time (about 40 minutes, can be split over two sittings) and reads your recent work email to learn your business.
+3. It reads this repository, installs the skills, creates your Chief of Staff and the specialists you chose, connects your accounts, and sets up your reminders.
+4. It runs a test and gives you an honest install report: what works, what is skipped, and what needs one click from you.
+
+After that you talk to your Chief of Staff. Tell it things like *"Have Content & Social send me new reel ideas for my market every Sunday at 5pm"* and it arranges it with the right agent and confirms back to you.
+
+## What you need
+
+- A Grok Bot account.
+- Access to this private repository (accept the invite you were sent).
+- Your work email and calendar (Gmail/Google Workspace or Outlook).
+- Optional but recommended: your CRM (Follow Up Boss, HighLevel or another), your MLS login, your Google Drive deal folders, your social accounts.
+- One manual step: create a sidebar section named **Real Estate Team** before install (the setup assistant will remind you).
+
+## Updates
+
+New versions are announced in CHANGELOG.md. Tell your Chief of Staff or setup assistant "check for team updates" and it follows UPDATE.md: it re-installs what changed and keeps your answers, so you are never re-interviewed for things you already told it.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| INSTALL.md | Step-by-step install, written for a bot to follow |
+| UPDATE.md | How a bot updates an existing install |
+| manifest.yaml | Machine-readable list of agents, skills, routines and connectors |
+| agents/ | One spec per agent: role, instructions template, skills, routines, connectors, handoffs |
+| skills/ | The know-how, one SKILL.md per skill |
+| routines/ | Routine templates with cadence placeholders |
+| onboarding/ | The 8-stage interview, answers schema, client profile format |
+| integrations/ | Guides for email, calendar, CRMs, MLS, Drive and social channels |
+| templates/ | Front-door bot, content and brand templates |
+| toolchain/ | Install script for the video editing tools |
+| tests/ | Post-install verification and smoke test |
+
+## Privacy
+
+This kit contains no customer data. Your answers live in your own account (your assistant's memory and a client profile file on your assistant's computer). See LICENSE.md for terms.

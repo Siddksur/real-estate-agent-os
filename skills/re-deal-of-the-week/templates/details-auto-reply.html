@@ -1,0 +1,14 @@
+<!-- Standing auto-reply template. Create it once in the sending tool's template folder.
+     Merge fields use the sending tool's own syntax (HighLevel shown). Fill the bracketed parts at setup. -->
+<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#333333;max-width:560px;">
+  <p>Hi {{default contact.first_name "there"}},</p>
+  <p>Thanks for replying. Here is this week's Deal of the Week ({{ custom_values.dotw_week_label }}):</p>
+  <p><strong>{{ custom_values.dotw_hero_descriptor }}</strong><br>
+     <strong style="color:[ACCENT COLOR];">{{ custom_values.dotw_hero_price }}</strong></p>
+  <p><a href="[HERO TRIGGER LINK MERGE TAG]">View the listing</a></p>
+  <p>Want to see it or talk it through? <a href="[BOOK A CALL TRIGGER LINK MERGE TAG]" style="color:[ACCENT COLOR];font-weight:bold;">Book a 15-minute call</a></p>
+  <p>[SIGN-OFF NAME]</p>
+  <p style="font-size:12px;color:#888888;">[TEAM NAME] | [BROKERAGE LEGAL LINE]<br>[BROKERAGE ADDRESS]<br>{{email.unsubscribe_link}}</p>
+</div>
+<!-- Subject: "This week's Deal of the Week listing". Preview: "Here's the listing you asked about, plus a link to book a quick call."
+     No street address in the body (it is on the listing page). No em dashes. Greeting uses Handlebars-style default, not Liquid filters (Liquid blocks the send in HighLevel). -->

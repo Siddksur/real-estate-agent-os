@@ -1,0 +1,38 @@
+{
+  "edition_date": "YYYY-MM-DD",
+  "subject": "Deal of the week: Riverside 3-bed condo, $60K price drop",
+  "preview_text": "A corner unit priced well under recent sales nearby.",
+  "brand": {
+    "logo_url": "https://<hosted logo url from your sending tool>",
+    "accent_color": "{{brand_accent_color}}",
+    "booking_url": "{{booking_link}}",
+    "signoff": "{{signoff_name}}",
+    "footer_line_1": "{{team_name}} | {{brokerage_legal_line}}",
+    "footer_line_2": "{{brokerage_address}}"
+  },
+  "hero": {
+    "descriptor": "3-bed corner condo near <major intersection>",
+    "image_url": "https://<hosted mystery graphic url>",
+    "price": "$499,000",
+    "type_line": "3 bed, 2 bath condo, 1,100 sq ft",
+    "bullets": [
+      "$60K price drop this week",
+      "About $45K under three similar sales in the building since summer",
+      "45 days on market, vacant, quick possession"
+    ],
+    "details": "3 bed, 2 bath, parking and locker. Needs cosmetic updates, priced accordingly."
+  },
+  "internal": {
+    "address": "<internal only, never in the email>",
+    "mls_number": "<internal only>",
+    "previous_price": "$559,000",
+    "estimated_value": "$545,000",
+    "discount_below_value_pct": 8.4,
+    "price_cut_pct": 10.7,
+    "days_on_market": 45,
+    "trigger": "price reduction in last 14 days",
+    "caveats": ["needs cosmetic updates"],
+    "listing_share_link": "<public listing link for the details auto-reply>",
+    "alternates": []
+  }
+}
